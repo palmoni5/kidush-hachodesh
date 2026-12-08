@@ -235,6 +235,21 @@ window.Sims = (function () {
       return { moon: { az: hM.azimuth, alt: hM.altitude, dec: eqM.dec }, sun: { az: hS.azimuth, alt: hS.altitude, dec: eqS.dec } };
     } catch (e) { return null; }
   }
+  // נראות הלבנה ביום (החמה והלבנה שתיהן מעל האופק) — לפי מרחקה מן החמה
+  // בכיפה: סמוך לחמה אור הרקיע שסביבה מבליע את הסהר הדק; ברחקה ממנה נראית
+  // גם ביום, וכך ברוב ימי החודש. השיעורים בקירוב, מניסיון התצפית: מכ-40°
+  // (כשלושה ימים ומעלה מן המולד) — בנקל; 25°–40° — בקושי; פחות — לא בעין.
+  // לבנה נמוכה מאוד באופק נבלעת אף היא באור האופק. null — אין זה מצב יום.
+  function dayVisibility(pos) {
+    if (!pos || pos.sun.alt <= 0 || pos.moon.alt <= 0) return null;
+    const r = Math.PI / 180, m = pos.moon, s = pos.sun;
+    const cosSep = Math.sin(m.alt * r) * Math.sin(s.alt * r)
+      + Math.cos(m.alt * r) * Math.cos(s.alt * r) * Math.cos((m.az - s.az) * r);
+    const sep = Math.acos(Math.max(-1, Math.min(1, cosSep))) / r;
+    if (sep < 25) return 'hidden';
+    if (sep < 40 || m.alt < 4) return 'hard';
+    return 'visible';
+  }
   const COMPASS8 = ['צפון', 'צפון-מזרח', 'מזרח', 'דרום-מזרח', 'דרום', 'דרום-מערב', 'מערב', 'צפון-מערב'];
   const compassName = az => COMPASS8[Math.round((((az % 360) + 360) % 360) / 45) % 8];
 
@@ -437,9 +452,11 @@ window.Sims = (function () {
         ctx.fillText(T('הירח מתחת לאופק'), pm.x, pm.y + 17);
       } else skyTag(ctx, T('הירח מתחת לאופק'), cx, cy);
     } else if (pos.sun.alt > 0) {
-      // הלבנה מעל האופק אך החמה זורחת — באור היום אינה נראית לעין
+      // הלבנה מעל האופק והחמה זורחת — נראותה תלויה במרחקה מן החמה
+      const vis = dayVisibility(pos);
       ctx.fillStyle = cv('--ill-muted'); ctx.font = '9px sans-serif';
-      ctx.fillText(T('אור יום — אינה נראית לעין'), cx, cy + R + 32);
+      ctx.fillText(T(vis === 'hidden' ? 'אור יום — אינה נראית לעין'
+        : vis === 'hard' ? 'אור יום — נראית בקושי' : 'נראית גם באור היום'), cx, cy + R + 32);
     }
   }
 
@@ -712,9 +729,9 @@ window.Sims = (function () {
       $('m_hornRam').textContent = ramHornLabel(pos);
       // "קרניים" — בסהר בלבד; משהירח גיבן — "פגימה"; ובירח מלא אין פגימה והשורות נשמטות
       const crescent = pct < 50;
-      // ביום, כשהחמה זורחת והלבנה אינה נראית לעין, אין בנטייה צורך (כל עניינה
+      // ביום, כשהלבנה סמוכה לחמה ואינה נראית לעין, אין בנטייה צורך (כל עניינה
       // לחקירת העדים) — השורות נשמטות
-      const dayHidden = pos && pos.sun.alt > 0 && pos.moon.alt > 0;
+      const dayHidden = dayVisibility(pos) === 'hidden';
       for (const id of ['m_hornSkyRow', 'm_hornRamRow']) $(id).style.display = pct >= 100 || dayHidden ? 'none' : '';
       $('m_hornSkyLbl').textContent = T(crescent ? 'נטיית הקרניים לעין (מהאופק)' : 'נטיית הפגימה לעין (מהאופק)');
       // תאריך, תאריך עברי ושעה של הרגע המוצג — כבשאר הלשוניות
@@ -818,11 +835,12 @@ window.Sims = (function () {
         const dx = rtl ? LX + 24 + dR + 14 : LX + LW - 24 - dR - 14;
         drawMoonSky(ctx, dx, top + 38 + dR, dR, pos, this.phase, this.loc.name);
       }
-      // לבנה מעל האופק בשעות היום — מעל האופק, אך אור החמה מסתירה מן העין
-      const daylight = pos && pos.sun.alt > 0 && pos.moon.alt > 0;
+      // לבנה מעל האופק בשעות היום — נראית או לא, לפי מרחקה מן החמה
+      const dayVis = dayVisibility(pos);
+      const dayNote = { hidden: 'ביום אינה נראית לעין', hard: 'ביום נראית בקושי', visible: 'נראית גם ביום' }[dayVis];
       $('m_pos').textContent = !pos ? '—'
         : pos.moon.alt > 0 ? T(compassName(pos.moon.az)) + ' · ' + pos.moon.alt.toFixed(0) + '°'
-          + (daylight ? ' — ' + T('ביום אינה נראית לעין') : '')
+          + (dayNote ? ' — ' + T(dayNote) : '')
         : T('מתחת לאופק');
       if (!this.hintDone) drawHint(ctx, W);
     },
