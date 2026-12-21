@@ -521,8 +521,12 @@ window.TRANSLATIONS.en = {
   'קו זמן יקום מתואם (UTC)': 'UTC line',
   "— קו גריניץ', 0°.": ' — the Greenwich line, 0°.',
   'קו התאריך שיטת החזו"א': 'Chazon Ish date line',
-  '— 90 מעלות מזרחית לירושלים (125.24° מזרח). כל מה שמחובר יבשתית למערב מקו התאריך נדון כמו המערב, ולכן הקו נוטה אל סוף היבשת (הקו הישר העובר בתוך היבשת מסומן במקווקו).':
-    ' — 90° east of Jerusalem (125.24°E). Any land joined to the west side of the line follows the west. So the line bends around to the edge of the landmass. The straight line inside the landmass is shown dashed.',
+  '— 90 מעלות מזרחית לירושלים (125.24° מזרח). בקו זה מתחלף התאריך: העובר אותו ממערב למזרח חוזר יום אחד לאחור (משבת לשישי), והעובר ממזרח למערב מדלג יום אחד קדימה.':
+    ' — 90° east of Jerusalem (125.24°E). This is where the date changes: crossing it from west to east takes you one day back (from Shabbat to Friday), and crossing it from east to west takes you one day forward.',
+  'אלא שלדעת החזו"א אין יבשה אחת נחלקת לשני תאריכים: יבשה שהקו הישר חוצה אותה — גם חלקה שממזרח לקו נוהג כחלקה שממערב לו. לכן הקו בפועל (הקו המלא) עוקף בים את סוף היבשת ממזרח, וחוזר אל הקו הישר; הקו הישר שבתוך היבשת מסומן במקווקו.':
+    'But in the Chazon Ish’s view, one landmass is never split between two dates. If the straight line crosses a landmass, the part east of the line follows the part west of it. So the actual line (the solid one) goes around the eastern end of the landmass through the sea, then returns to the straight line. The straight line inside the landmass is shown dashed.',
+  'למשל קוריאה, מזרח סיביר וקמצ\'טקה ומזרח אוסטרליה — אף שהם ממזרח לקו הישר, מונים את ימי השבוע כמו ירושלים. ואילו יפן וניו זילנד, שאינן מחוברות ליבשה, נשארות ממזרח לקו, ומונות יום אחד אחורה מן הלוח המקובל (ראו טוקיו ווולינגטון ב"מקומות שהנדון משליך עליהם").':
+    'For example, Korea, eastern Siberia and Kamchatka, and eastern Australia lie east of the straight line, yet they count the days of the week like Jerusalem. Japan and New Zealand, which are not joined to the mainland, stay east of the line and count one day behind the usual calendar (see Tokyo and Wellington under “Places affected by the question”).',
   'קו התאריך הגרי"מ טוקצינסקי': 'Tukachinsky date line',
   '— 180 מעלות מירושלים (144.76° מערב). קו מקווקו תכלת — שטח בספק של הגרי"מ: מערב אלסקה, מקו התאריך שלו עד מיצר ברינג, שהסתפק אם הוא נדון כמזרח הקו (שהוא מחובר אליו יבשתית) או כמערבו.':
     ' — 180° from Jerusalem (144.76°W). The dashed light-blue outline is the area R. Tukachinsky left in doubt: western Alaska, from his line to the Bering Strait, since it is joined by land to the line’s east.',
