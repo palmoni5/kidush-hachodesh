@@ -180,6 +180,8 @@ window.TRANSLATIONS.en = {
   'הירח מכדור הארץ': 'The Moon as seen from Earth',
   'הירח בשמים': 'Moon in the sky',
   'מבט אל-על, הראש לצפון': 'Looking up, head to the north',
+  'העיגול הוא מפת השמים, כפי שהם נראים למי שמביט כלפי מעלה: מרכזו הוא הזניט — הנקודה שמעל הראש, ושפתו היא האופק. לכן המזרח משמאל והמערב מימין, שלא כבמפת הארץ שמביטים בה מלמעלה: השוכב על גבו וראשו לצפון — המזרח לשמאלו.':
+    'The circle is a map of the sky as it appears to someone looking up: its center is the zenith — the point overhead — and its edge is the horizon. That is why east is on the left and west on the right, unlike a map of the Earth, which is viewed from above: for someone lying on their back with their head to the north, east is on the left.',
   'ביום אינה נראית לעין': 'not visible to the eye by day',
   'אור יום — אינה נראית לעין': 'daylight — not visible to the eye',
   'ביום נראית בקושי': 'hard to see by day',

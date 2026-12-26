@@ -1996,7 +1996,7 @@ window.Sims = (function () {
     draw() {
       const { ctx, W, H } = fit($('planetsCanvas'));
       ctx.clearRect(0, 0, W, H);
-      const s = Math.min(W, H), cx = W / 2, cy = H / 2, R = s / 2 - 34;
+      const s = Math.min(W, H), cx = W / 2, cy = H / 2, R = s / 2 - 42;   // השוליים — לתוויות הרוחות ולכיתוב שתחתיהן
       ctx.strokeStyle = cv('--ill-grid'); ctx.lineWidth = 1;
       for (const alt of [30, 60]) { const rr = (90 - alt) / 90 * R; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 2 * Math.PI); ctx.stroke(); }
       ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
@@ -2005,6 +2005,8 @@ window.Sims = (function () {
       ctx.fillText(T('צפון'), cx, cy - R - 14); ctx.fillText(T('דרום'), cx, cy + R + 14);
       ctx.fillText(T('מזרח'), cx - R - 16, cy); ctx.fillText(T('מערב'), cx + R + 16, cy);
       ctx.fillStyle = cv('--ill-muted'); ctx.font = '11px sans-serif'; ctx.fillText(T('זניט'), cx + 16, cy - 12);
+      // כבחלונית "הירח בשמים" — שלא ייקרא העיגול כמפת הארץ במבט מלמעלה
+      ctx.fillText(T('מבט אל-על, הראש לצפון'), cx, cy + R + 31);
       if (!this.sky) return;
       for (const b of BODIES) {
         const o = this.sky[b.k]; if (o.alt <= 0) continue;
