@@ -2,8 +2,8 @@
 // שבעת כוכבי הלכת משמשים בשעות היממה על הסדר שבתאי·צדק·מאדים·חמה·נוגה·כוכב·לבנה,
 // שעה ראשונה של יום ראשון לחמה. מכיוון ש-24 = 3×7+3, מתקדם שר השעה הראשונה בשלושה
 // בכל יום — ומכאן שר לכל יום משבעת ימי השבוע.
-// השעות שבלוח ובחיווי הן שעות זמניות: היום מהזריחה עד השקיעה והלילה מהשקיעה עד
-// הזריחה, כל אחד מחולק לשתים-עשרה. חשבון התקופות (שמואל) לעומת זאת בשעות שוות
+// ברירת המחדל היא שעות זמניות: היום מהזריחה עד השקיעה והלילה מהשקיעה עד
+// הזריחה, כל אחד מחולק לשתים-עשרה; ויש בורר לשאר השיטות (SHITOT להלן). חשבון התקופות (שמואל) לעומת זאת בשעות שוות
 // מתחילת הלילה — ראו עירובין נ״ו ע״א וברש״י ד״ה ואין תקופה בשם ר׳ שבתי דונולו.
 "use strict";
 (function () {
@@ -52,6 +52,51 @@
   const cv = n => { if (_cc[n] === undefined) _cc[n] = getComputedStyle(document.body).getPropertyValue(n).trim() || ''; return _cc[n]; };
   function clearColorCache() { for (const k in _cc) delete _cc[k]; }
 
+  // ══ שיטות המניין ══════════════════════════════════════════════════════
+  // אותן ארבע השיטות (ואותם מפתחות) שבממיר השעה היממתית — ראו luach-sim.js
+  const SHITOT = {
+    tosZ: 'השעות הזמניות מחושבות מהזריחה עד השקיעה (יום) ומהשקיעה עד הזריחה (לילה) במקום הנבחר, כל אחת מחולקת לשתים-עשרה.',
+    tosE: 'עשרים וארבע שעות שוות, הנמנות מן השקיעה במקום הנבחר.',
+    grimt: 'עשרים וארבע שעות שוות, הנמנות משש שעות אחר החצות האמיתי של היום הקודם במקום הנבחר.',
+    merz: 'עשרים וארבע שעות שוות, הנמנות משש שעות אחר החצות הממוצע במקום הנבחר; בירושלים — מ-17:39 בשעון החורף.',
+  };
+  const HOUR_MS = 3600000, DAY_MS = 86400000;
+  // היום בשבוע (0 = ראשון) לפי הזמן האמצעי של המקום, ולא לפי שעון המחשב
+  const localDow = (ms, lon) => new Date(ms + lon / 15 * HOUR_MS).getUTCDay();
+
+  // מצב השעה לפי השיטה הנבחרת. בשעות שוות n הוא מניין השעות מתחילת היממה.
+  function hourState(shita, date, lat, lon) {
+    if (shita === 'tosZ') return seasonal(date, lat, lon);
+    const t = date.getTime();
+    let noon = null;                                   // החצות שממנו נמנות שש השעות
+    if (shita === 'merz') {
+      const off = 12 * HOUR_MS - lon / 15 * HOUR_MS;   // חצות ממוצע, ב-UTC
+      noon = Math.floor((t - 6 * HOUR_MS - off) / DAY_MS) * DAY_MS + off;
+    } else if (shita === 'grimt') {
+      try {
+        const obs = new AE.Observer(lat, lon, 0), limit = t - 6 * HOUR_MS;
+        let from = limit - 25 * HOUR_MS;
+        for (let i = 0; i < 3; i++) {
+          const x = AE.SearchHourAngle(AE.Body.Sun, obs, 0, AE.MakeTime(new Date(from))).time.date.getTime();
+          if (x > limit) break;
+          noon = x; from = x + HOUR_MS;
+        }
+      } catch (_) { noon = null; }
+    }
+    let start, d;
+    if (noon !== null) {
+      start = noon + 6 * HOUR_MS;
+      d = (localDow(noon, lon) + 1) % 7;
+    } else {                                           // tosE — מן השקיעה האחרונה
+      const s = seasonal(date, lat, lon);
+      if (s.approx) return s;
+      start = s.set.getTime(); d = (localDow(start - 6 * HOUR_MS, lon) + 1) % 7;
+    }
+    // היממה עשויה להתארך מעט על כ״ד שעות — השארית נמנית עם השעה האחרונה
+    const n = Math.max(0, Math.min(23, Math.floor((t - start) / HOUR_MS)));
+    return { day: n >= 12, n, d, len: 1, start: new Date(start), approx: false, equal: true };
+  }
+
   // ══ שעות זמניות ═══════════════════════════════════════════════════════
   // מאתרים את הזריחה/השקיעה האחרונות שלפני הרגע ואת הבאות אחריו, וקובעים
   // אם עתה יום או לילה ובאיזו שעה זמנית.
@@ -84,8 +129,9 @@
     const len = (end - start) / 12;
     const idx = Math.max(0, Math.min(11, Math.floor((date - start) / len)));
     // הלילה שייך ליום העברי המתחיל בו — כלומר ליום שלמחרת השקיעה
-    const d = isDay ? date.getDay() : (start.getDay() + 1) % 7;
-    return { day: isDay, n: isDay ? 12 + idx : idx, d, len: len / 3600000, start, end, approx: false };
+    const d = isDay ? localDow(start.getTime() + 6 * HOUR_MS, lon)
+                    : (localDow(start.getTime() - 6 * HOUR_MS, lon) + 1) % 7;
+    return { day: isDay, n: isDay ? 12 + idx : idx, d, len: len / 3600000, start, end, set: pSet, approx: false };
   }
 
   // ══ ארבע התקופות (תקופת שמואל) ════════════════════════════════════════
@@ -195,18 +241,19 @@
 
   // ══ מצב האיור ═════════════════════════════════════════════════════════
   const sim = {
-    date: new Date(), playing: false, speed: 1, lat: 31.78, lon: 35.24, _bound: false,
+    date: new Date(), playing: false, speed: 1, lat: 31.78, lon: 35.24, shita: 'tosZ', _bound: false,
     step(dt) { this.date = new Date(this.date.getTime() + this.speed * dt * 3600000); },
 
     draw() {
       const c = $('hoursCanvas'); if (!c) return;
       const { ctx, W, H } = fit(c);
-      const s = seasonal(this.date, this.lat, this.lon);
+      const s = hourState(this.shita, this.date, this.lat, this.lon);
       draw(ctx, W, H, s);
       const p = ruler(s.d, s.n);
       $('h_date').textContent = this.date.toLocaleDateString(window.I18N ? window.I18N.dateLocale : 'he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
       $('h_clock').textContent = this.date.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-      $('h_dow').textContent = T(DOW[s.d]) + (s.day ? T(' — ביום') : T(' — בלילה'));
+      $('h_dow').textContent = T(DOW[s.d]) + (s.equal ? '' : s.day ? T(' — ביום') : T(' — בלילה'));
+      $('h_hourL').textContent = T(s.equal ? 'שעה שווה' : 'שעה זמנית');
       $('h_seasonal').textContent = T('שעה') + ' ' + ((s.n % 12) + 1) + (s.day ? T(' של היום') : T(' של הלילה')) +
         (s.approx ? '' : ' (' + (s.len * 60).toFixed(0) + ' ' + T('דק׳') + ')');
       $('h_ruler').textContent = T('שר השעה') + ' — ' + TP(p.he);
@@ -229,6 +276,7 @@
       set('h_day', d.getDate()); set('h_month', d.getMonth() + 1); set('h_year', d.getFullYear());
       set('h_hh', d.getHours()); set('h_mi', d.getMinutes());
     },
+    _shitaNote() { $('h_shitaNote').textContent = T(SHITOT[this.shita]); },
     sync() { this._syncDate(); },
 
     bind() {
@@ -247,12 +295,14 @@
       };
       $('h_lat').oninput = e => this.lat = Math.max(-89, Math.min(89, +e.target.value || 0));
       $('h_lon').oninput = e => this.lon = Math.max(-180, Math.min(180, +e.target.value || 0));
+      $('h_shita').onchange = e => { this.shita = e.target.value; this._shitaNote(); };
+      this._shitaNote();
       $('h_hgo').onclick = () => { const y = +$('h_hyear').value; if (y) this.tekufotTable(y); };
     },
   };
 
   // החלפת שפה: בנייה מחדש של טבלת התקופות (נבנית רק באירוע)
-  sim.onLanguage = () => { if (sim._bound) { const y = +$('h_hyear').value; if (y) sim.tekufotTable(y); } };
+  sim.onLanguage = () => { if (sim._bound) { sim._shitaNote(); const y = +$('h_hyear').value; if (y) sim.tekufotTable(y); } };
 
   window.Sims.hours = sim;
   const _ccc = window.Sims.clearColorCache;

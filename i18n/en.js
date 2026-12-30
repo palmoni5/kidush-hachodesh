@@ -464,6 +464,20 @@ window.TRANSLATIONS.en = {
   'שעות מתחילת הלילה': 'hours from nightfall',
   'השעות הזמניות מחושבות מהזריחה עד השקיעה (יום) ומהשקיעה עד הזריחה (לילה) במקום הנבחר, כל אחת מחולקת לשתים-עשרה.':
     'A seasonal hour is one twelfth of the day, or one twelfth of the night. The day runs from sunrise to sunset, and the night from sunset to sunrise, at the place you chose. Each one is split into twelve equal parts.',
+  'שעה שווה': 'Equal hour',
+  'מניין השעות': 'How the hours are counted',
+  'עשרים וארבע שעות שוות, הנמנות מן השקיעה במקום הנבחר.':
+    'Twenty-four equal hours, counted from sunset at the place you chose.',
+  'עשרים וארבע שעות שוות, הנמנות משש שעות אחר החצות האמיתי של היום הקודם במקום הנבחר.':
+    'Twenty-four equal hours, counted from six hours after the previous day’s true noon at the place you chose.',
+  'עשרים וארבע שעות שוות, הנמנות משש שעות אחר החצות הממוצע במקום הנבחר; בירושלים — מ-17:39 בשעון החורף.':
+    'Twenty-four equal hours, counted from six hours after mean noon at the place you chose; in Jerusalem, from 17:39 standard time.',
+  'התוס׳ (עירובין נ״ו ע״א ד״ה ואין) דנו אם השעות זמניות או שוות, והקשו על שני הצדדים; ועל צד השעות השוות הקשו גם ממה שאמרו בשבת קכ״ט ע״ב על שעות מאדים. ומאותה גמרא הוכיח בתוס׳ הרא״ש (ברכות ג׳ ע״ב ד״ה כיון) שלעולם יש י״ב שעות ביום וי״ב שעות בלילה. לעומת זה כתב מחצית השקל (או״ח סי׳ רע״א סק״א) ששרי השעות הולכים לפי שעות שוות, ולדבריו השעה השישית אחר חצות יום ו׳ היא לצדק, ואחריה מתחילות שעות ליל שבת במאדים.':
+    'Tosafot (Eruvin 56a, s.v. ve-ein) discuss whether the hours are seasonal or equal, and raise difficulties with both sides; against equal hours they also cite what the Gemara says in Shabbat 129b about the hours of Mars. From that same Gemara, Tosafot HaRosh (Berachot 3b, s.v. keivan) proves that there are always 12 hours in the day and 12 in the night. Machatzit HaShekel (Orach Chaim 271:1), on the other hand, writes that the planetary hours follow equal hours; in his account the sixth hour after noon on Friday belongs to Jupiter, and the hours of Shabbat night then begin with Mars.',
+  'ולענין חשבון התקופות: בשו״ת צמח צדק הקדמון (סי׳ י״ד) קיים את המנהג למנות שעות שוות מתחילת הלילה, וכן נראה בתשב״ץ (ח״א סי׳ ק״ט) לענין המולדות. ושיטת הלבוש (או״ח סי׳ תכ״ח), המובאת שם בצמח צדק, היא שעיקר המניין משש שעות אחר חצות היום. ובזה שתי דרכים: לדעת הגרי״מ טוקצינסקי — אחר החצות האמיתי של אותו היום, ולדעת הגר״י מרצבך — אחר החצות הממוצע.':
+    'As for reckoning the tekufos: the responsa of the early Tzemach Tzedek (§14) uphold the custom of counting equal hours from nightfall, and the Tashbetz (I:109) appears to do the same for the molados. The view of the Levush (Orach Chaim §428), quoted there in Tzemach Tzedek, is that the proper count begins six hours after noon. This is taken in two ways: according to R. Y. M. Tukachinsky, after that day’s true noon; according to R. Y. Merzbach, after mean noon.',
+  'בשעות שוות נקראות כאן "שעות הלילה" שתים-עשרה השעות הראשונות של היממה, ו"שעות היום" — שתים-עשרה האחרונות, ואין הן תלויות בזריחה ובשקיעה. היום שבחיווי מתחלף בתחילת המניין של השיטה הנבחרת, ולא דוקא בשקיעה.':
+    'With equal hours, “night hours” here means the first twelve hours of the day and “day hours” the last twelve; they do not depend on sunrise and sunset. The weekday shown changes when the chosen view’s count begins, not necessarily at sunset.',
   'ארבע התקופות ושריהן': 'The four tekufos and their rulers',
   'שנה עברית': 'Hebrew year',
   'תקופת שמואל: שנה = 365 יום ו-6 שעות, וכל תקופה 91 יום ו-7½ שעות. מכאן שתקופת ניסן נופלת תמיד ברבעי היום (0, 6, 12, 18 שעות מתחילת הלילה), תמוז — באחת ומחצה שאחריהן, תשרי — בשלוש, וטבת — בארבע ומחצה. השעות כאן שעות שוות מתחילת הלילה (שש בערב), כדרך חשבון התקופות.':

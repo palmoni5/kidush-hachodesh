@@ -786,7 +786,7 @@
             <div class="row"><span>עברי</span><b id="h_date_he">—</b></div>
             <div class="row"><span>שעה</span><b id="h_clock">—</b></div>
             <div class="row"><span>יום בשבוע</span><b id="h_dow">—</b></div>
-            <div class="row"><span>שעה זמנית</span><b id="h_seasonal">—</b></div>
+            <div class="row"><span id="h_hourL">שעה זמנית</span><b id="h_seasonal">—</b></div>
             <div class="big" id="h_ruler">שר השעה —</div>
             <div class="row"><span>שר היום</span><b id="h_dayruler">—</b></div>
           </div>
@@ -818,7 +818,24 @@
               <label class="field">קו רוחב °<input type="number" id="h_lat" step="0.01" value="31.78" /></label>
               <label class="field">קו אורך °<input type="number" id="h_lon" step="0.01" value="35.24" /></label>
             </div>
-            <div class="htxt" style="margin-top:6px">השעות הזמניות מחושבות מהזריחה עד השקיעה (יום) ומהשקיעה עד הזריחה (לילה) במקום הנבחר, כל אחת מחולקת לשתים-עשרה.</div>
+          </div>
+          <div class="card">
+            <h2>מניין השעות</h2>
+            <select id="h_shita" aria-label="מניין השעות">
+              <option value="tosZ" selected>תוס׳ — שעות זמניות</option>
+              <option value="tosE">תוס׳ — שעות שוות</option>
+              <option value="grimt">הגרי״מ טוקצינסקי — חצות אמיתי</option>
+              <option value="merz">הגר״י מרצבך — חצות ממוצע</option>
+            </select>
+            <div class="htxt" id="h_shitaNote" style="margin-top:6px"></div>
+            <div class="expl">
+            <div class="expl-body">
+            <div class="htxt" style="margin-top:6px">התוס׳ (עירובין נ״ו ע״א ד״ה ואין) דנו אם השעות זמניות או שוות, והקשו על שני הצדדים; ועל צד השעות השוות הקשו גם ממה שאמרו בשבת קכ״ט ע״ב על שעות מאדים. ומאותה גמרא הוכיח בתוס׳ הרא״ש (ברכות ג׳ ע״ב ד״ה כיון) שלעולם יש י״ב שעות ביום וי״ב שעות בלילה. לעומת זה כתב מחצית השקל (או״ח סי׳ רע״א סק״א) ששרי השעות הולכים לפי שעות שוות, ולדבריו השעה השישית אחר חצות יום ו׳ היא לצדק, ואחריה מתחילות שעות ליל שבת במאדים.</div>
+            <div class="htxt" style="margin-top:6px">ולענין חשבון התקופות: בשו״ת צמח צדק הקדמון (סי׳ י״ד) קיים את המנהג למנות שעות שוות מתחילת הלילה, וכן נראה בתשב״ץ (ח״א סי׳ ק״ט) לענין המולדות. ושיטת הלבוש (או״ח סי׳ תכ״ח), המובאת שם בצמח צדק, היא שעיקר המניין משש שעות אחר חצות היום. ובזה שתי דרכים: לדעת הגרי״מ טוקצינסקי — אחר החצות האמיתי של אותו היום, ולדעת הגר״י מרצבך — אחר החצות הממוצע.</div>
+            <div class="htxt" style="margin-top:6px">בשעות שוות נקראות כאן "שעות הלילה" שתים-עשרה השעות הראשונות של היממה, ו"שעות היום" — שתים-עשרה האחרונות, ואין הן תלויות בזריחה ובשקיעה. היום שבחיווי מתחלף בתחילת המניין של השיטה הנבחרת, ולא דוקא בשקיעה.</div>
+            </div>
+            <button type="button" class="expl-toggle" aria-expanded="false"><span class="expl-more">ראה עוד ▾</span><span class="expl-less">הסתר ▴</span></button>
+            </div>
           </div>
           <div class="card">
             <h2>ארבע התקופות ושריהן</h2>
